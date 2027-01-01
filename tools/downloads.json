@@ -1,0 +1,64 @@
+{
+  "duka": [
+    {
+      "os": "windows",
+      "version": "1.1.0",
+      "name": "duka-1.1.0-setup.exe",
+      "size": 11149765,
+      "sha256": "6934d6125f7124df0899bf9652a97dce460952fd35e3e96693076c3261a8eb0e",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/duka-1.1.0/duka-1.1.0-setup.exe"
+    },
+    {
+      "os": "linux",
+      "version": "1.1.0",
+      "name": "duka_1.1.0_amd64.deb",
+      "size": 8961536,
+      "sha256": "fad5bb52681ca0c09e42d11c62c941757f12e81ac3283b1741ea35f661235219",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/duka-1.1.0/duka_1.1.0_amd64.deb"
+    }
+  ],
+  "nyaraka": [
+    {
+      "os": "linux",
+      "version": "0.10.1",
+      "name": "nyaraka_0.10.1_amd64.deb",
+      "size": 16130820,
+      "sha256": "278047e89f61fa0d10508ea29f1fb90a4a803405773ec08ab26578784c8f6ba3",
+      "built": "2026-12-08",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/nyaraka-0.10.1/nyaraka_0.10.1_amd64.deb"
+    }
+  ],
+  "laura": [
+    {
+      "os": "linux",
+      "version": "1.1.0",
+      "name": "laura_1.1.0_amd64.deb",
+      "size": 29463684,
+      "sha256": "646ff363361630ba9b6bc6be89d02d8cc6d2af7732aaad19d72a709e0d259ae6",
+      "built": "2026-10-30",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/laura-1.1.0/laura_1.1.0_amd64.deb"
+    }
+  ],
+  "light": [
+    {
+      "os": "windows",
+      "version": "0.3.5",
+      "name": "light-0.3.5-windows-x64-setup.exe",
+      "size": 22503620,
+      "sha256": "2453556004bc02debd7def049393eb5184087bef9e090ec28900838543e2750d",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/light-0.3.5/light-0.3.5-windows-x64-setup.exe"
+    },
+    {
+      "os": "linux",
+      "version": "0.3.5",
+      "name": "light_0.3.5_amd64.deb",
+      "size": 19223356,
+      "sha256": "beceb31ab8435d1d22f5783e181f402f0b5f600b64f6012135807a28604e328a",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/light-0.3.5/light_0.3.5_amd64.deb"
+    }
+  ]
+}
