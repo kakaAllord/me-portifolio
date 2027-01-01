@@ -531,7 +531,7 @@ ${footer('', dockHome())}`;
 const OS = {
   windows: { name: 'Windows', needs: 'Windows 10 or 11, 64-bit', how: 'Open the file to install. If Windows says it does not know the publisher, choose More info, then Run anyway.' },
   linux: { name: 'Linux', needs: 'Debian, Ubuntu and similar, 64-bit', how: (f) => `In the folder you saved it to, run <code>sudo apt install ./${esc(f.name)}</code>` },
-  android: { name: 'Android', needs: 'Phones and tablets', how: 'Open the file on your phone, and allow installing from your browser when Android asks.' }
+  android: { name: 'Android', needs: 'Phones and tablets, 64-bit', how: 'Open the file on your phone, and allow installing from your browser when Android asks.' }
 };
 const mb = (n) => `${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)} MB`;
 const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -545,7 +545,7 @@ function downloadSection(p, files) {
   <div class="wrap dl">
     <div data-reveal>
       <h2 class="h2" id="dl-h">Download ${esc(label(p))}</h2>
-      <p class="dl__note">The latest version for ${list}.</p>
+      <p class="dl__note">The latest version for ${list}.${p.downloadNote ? ` ${esc(p.downloadNote)}` : ''}</p>
     </div>
     <ul class="dl__list" data-reveal="100">
       ${files.map((f) => {

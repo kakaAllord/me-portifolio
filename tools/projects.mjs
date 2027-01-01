@@ -268,6 +268,7 @@ export const projects = [
     tagline: 'Turns an Android phone into a fast till and stock book for Tanzanian shops.',
     intro: 'Most small shops run on a notebook. Shoprex puts selling and stock on the phone the shopkeeper already owns: scan a barcode, sell, and the stock and the day\'s takings update themselves. Owners get a web console to see every branch, worker and device. Swahili first, English ready, prices in TSh.',
     links: [],
+    downloadNote: 'To try it without a shop, choose Try the demo after the introduction.',
     stack: ['NestJS', 'Prisma', 'PostgreSQL', 'Next.js', 'React Native', 'Expo'],
     stats: [
       { n: 3, label: 'apps: API, owner console, Android' },
@@ -354,6 +355,7 @@ export const projects = [
     tagline: 'A minimalist Android launcher with limits you cannot talk yourself out of.',
     intro: 'Lockin replaces the home screen with a quiet, text-only one. You set your limits while you are thinking clearly, and they apply on their own when you are tempted. Loosening a limit takes seven days. Extra time comes only when a person you trust approves it, from a link in any browser.',
     links: [],
+    downloadNote: 'In this build the limits work, but asking a trusted person for extra time is switched off until its approval service is online.',
     stack: ['Flutter', 'Kotlin', 'Android Accessibility', 'Node.js'],
     stats: [
       { n: 7, label: 'days before a limit can loosen' },
