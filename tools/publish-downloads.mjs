@@ -5,6 +5,7 @@
      node tools/publish-downloads.mjs duka light      publish these
      node tools/publish-downloads.mjs --dry-run duka  show what would happen
      node tools/publish-downloads.mjs --bin=<folder> light   take builds from another folder
+     node tools/publish-downloads.mjs --only=android laura   leave the other kinds as they are
 
    For each app it takes the newest build of each kind from the app's bin/,
    uploads it to a GitHub release of this repository (tag <slug>-<version>)
@@ -41,7 +42,8 @@ const BIN = {
   laura: 'laura/bin',
   light: 'light/bin',
   lockin: 'lockin/bin',
-  nyaraka: 'nyaraka/bin'
+  nyaraka: 'nyaraka/bin',
+  shoprex: null // its build/ also holds the shop server, so name a folder with --bin=
 };
 const KINDS = { '.exe': 'windows', '.deb': 'linux', '.apk': 'android' };
 
@@ -81,9 +83,10 @@ function cleanDeb(deb, tmp) {
 const args = process.argv.slice(2);
 const dry = args.includes('--dry-run');
 const other = args.find((a) => a.startsWith('--bin='))?.slice(6);
+const only = args.find((a) => a.startsWith('--only='))?.slice(7);
 const slugs = args.filter((a) => !a.startsWith('--'));
-if (!slugs.length || slugs.some((s) => !BIN[s]) || (other && slugs.length > 1)) {
-  console.error(`usage: node tools/publish-downloads.mjs [--dry-run] [--bin=<folder>] <app>...\napps: ${Object.keys(BIN).join(', ')}`);
+if (!slugs.length || slugs.some((s) => !(s in BIN) || !(BIN[s] || other)) || (other && slugs.length > 1) || (only && !Object.values(KINDS).includes(only))) {
+  console.error(`usage: node tools/publish-downloads.mjs [--dry-run] [--bin=<folder>] [--only=windows|linux|android] <app>...\napps: ${Object.keys(BIN).join(', ')}`);
   process.exit(1);
 }
 
@@ -91,8 +94,9 @@ const data = existsSync(DATA) ? JSON.parse(readFileSync(DATA, 'utf8')) : {};
 let failed = false;
 
 for (const slug of slugs) {
-  const files = [];
+  const files = only ? (data[slug] || []).filter((f) => f.os !== only) : [];
   for (const build of newest(other || join(DEV, BIN[slug]))) {
+    if (only && build.kind !== only) continue;
     const tmp = mkdtempSync(join(tmpdir(), 'downloads-'));
     try {
       if (build.kind === 'android') refuseDebugKey(build.path);

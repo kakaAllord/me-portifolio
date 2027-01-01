@@ -30,7 +30,9 @@ Live at https://kakaallord.github.io/me-portifolio/, with a page per project und
   `node tools/publish-downloads.mjs <app>`, then rebuild, commit and push. It uploads the
   newest build of each kind to a GitHub release here and records it in
   `tools/downloads.json`; the binaries are never committed. Everything it uploads is public.
-  It refuses an `.apk` signed with the debug key.
+  It refuses an `.apk` signed with the debug key. `--only=android` leaves an app's other
+  installers as they are. Shoprex needs `--bin=<folder>` with its arm64 `.apk` named
+  `shoprex-<version>.apk`.
 
 ## Layout
 
