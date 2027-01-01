@@ -26,6 +26,11 @@ Live at https://kakaallord.github.io/me-portifolio/, with a page per project und
   `index.html`, every `projects/<name>/index.html` and `sitemap.xml`. Commit the generated
   files; GitHub Pages serves them as they are.
 - Screenshots live in `assets/img/projects/<name>/` as WebP.
+- Installers: after a new build lands in an app's `bin/`, run
+  `node tools/publish-downloads.mjs <app>`, then rebuild, commit and push. It uploads the
+  newest build of each kind to a GitHub release here and records it in
+  `tools/downloads.json`; the binaries are never committed. Everything it uploads is public.
+  It refuses an `.apk` signed with the debug key.
 
 ## Layout
 
