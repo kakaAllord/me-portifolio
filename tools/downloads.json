@@ -100,5 +100,25 @@
       "built": "2027-01-01",
       "href": "https://github.com/kakaAllord/me-portifolio/releases/download/shoprex-1.8.1/shoprex-1.8.1.apk"
     }
+  ],
+  "kakapips": [
+    {
+      "os": "windows",
+      "version": "0.3.0",
+      "name": "kakapips-offline_0.3.0_setup_x64.exe",
+      "size": 112247857,
+      "sha256": "7e2881380a4b0440793b892a324e3b724b7393b7408b8c281295b42d1c01a0e3",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/kakapips-0.3.0/kakapips-offline_0.3.0_setup_x64.exe"
+    },
+    {
+      "os": "linux",
+      "version": "0.3.0",
+      "name": "kakapips-offline_0.3.0_amd64.deb",
+      "size": 91929304,
+      "sha256": "f77573bd98370cee656abe0b108ed8fa41890500f6cabd2afbb7bf7f49836adc",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/kakapips-0.3.0/kakapips-offline_0.3.0_amd64.deb"
+    }
   ]
 }

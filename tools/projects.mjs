@@ -182,6 +182,7 @@ export const projects = [
     tagline: 'A charting workstation for gold traders. In the browser, on the desktop, and fully offline.',
     intro: 'Kakapips is a fast XAUUSD charting app. Split the screen into as many charts as you need, draw on them, then replay the market bar by bar to practise decisions without hindsight. It started as a web app and grew into a family: an offline desktop edition that carries 23 years of minute data in its own file format, and a training edition that draws research strategies straight onto the chart.',
     links: [{ label: 'Open the live app', href: 'https://kakapips.vercel.app', live: true }],
+    downloadNote: 'On first start it asks for a price data file (.kpd), which is not included.',
     stack: ['Next.js', 'TypeScript', 'Canvas 2D', 'Electron', 'Node.js', 'Python', 'Binary formats'],
     stats: [
       { n: 23, label: 'years of 1-minute gold prices' },
