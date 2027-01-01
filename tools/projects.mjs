@@ -9,6 +9,9 @@
    client  who it was built for, shown on the card and the page
    wide    takes two columns in the home grid (order keeps rows full)
 
+   getFrom  the app's own download page. Installers hosted here need no entry:
+           they come from downloads.json (see publish-downloads.mjs)
+
    hero / thumb, one of:
      { img: 'kakapips/chart.webp', bar: 'kakapips.vercel.app' }   window frame
      { phone: 'lockin/home.webp' }                                phone frame
@@ -119,42 +122,49 @@ export const projects = [
   },
 
   {
-    slug: 'tafes',
-    kinds: ['web'],
-    client: 'Client work for TAFES, a student fellowship',
+    slug: 'duka',
+    kinds: ['desktop'],
+    client: 'Built for Darling Point, a hair shop',
     wide: false,
-    name: 'TAFES Registration',
-    short: 'TAFES',
-    color: '#e11d48',
-    category: 'Web app',
-    platform: 'Web',
-    status: 'Live',
+    name: 'Duka',
+    color: '#8c1d40',
+    category: 'Desktop app',
+    platform: 'Windows, Linux',
+    status: 'Version 1.1 released',
     year: '2026',
-    tagline: 'Student sign-ups for a campus fellowship, with SMS-ready contacts and an admin dashboard.',
-    intro: 'TAFES needed to register new students at the start of the year and then actually reach them. The public form takes a minute on a phone. The admin dashboard filters people by level, course, hostel, talent and date, and exports the list for SMS campaigns.',
-    links: [{ label: 'Open the live form', href: 'https://tafes.vercel.app', live: true }],
-    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS 4', 'Prisma', 'PostgreSQL', 'Vercel'],
+    tagline: 'A shop notebook that adds itself up: sales, stock, credit and profit, in Swahili and offline.',
+    intro: 'Duka replaces the paper sales notebook in a small hair shop in Tanzania. The owner types a few letters of a product, presses Enter, and the sale, the stock and the day\'s money are all up to date. It keeps track of who still owes, what was spent and what the real profit is, and it never needs the internet.',
+    links: [],
+    stack: ['Flutter', 'Dart', 'SQLite', 'PDF', 'Excel', 'GitHub Actions'],
     stats: [
-      { n: 1, label: 'minute to register on a phone' },
-      { n: 7, label: 'filters that combine' },
-      { n: 9, label: 'digits typed, saved as +255' },
-      { n: 10, label: 'talents per person' }
+      { n: 6, label: 'screens, all in plain Swahili' },
+      { n: 3, label: 'ways to pay: cash, phone, credit' },
+      { n: 2, label: 'report formats: PDF and Excel' },
+      { n: 0, label: 'network requests, ever' }
     ],
-    hero: { img: 'tafes/desktop.webp', bar: 'tafes.vercel.app' },
+    hero: { img: 'duka/mauzo.webp', bar: 'Duka · Mauzo' },
     features: [
-      ['A form that respects the phone', 'Only the nine digits after +255 are asked for. Numbers pasted with 0 or +255 are trimmed automatically.'],
-      ['Duplicate check that leaks nothing', 'Once the number is typed, the form checks whether it is already registered and answers only yes or no.'],
-      ['Talents and where people stay', 'Pick talents or type new ones, and give a hostel room or a place outside campus.'],
-      ['Filters that combine', 'Search, level, course, hostel, status, date range and talents, all at once.'],
-      ['CSV export for SMS', 'Export the list with status and how many messages each person has received.'],
-      ['Courses from the source', 'The course list comes from Arusha Technical College\'s own programmes API.']
+      ['A sale in a few keystrokes', 'Type part of a name and the product appears with its price. The price stays editable, because customers bargain.'],
+      ['Stock that follows the sales', 'Every sale takes pieces off the shelf. Products running low are marked to reorder.'],
+      ['Credit, paid bit by bit', 'Who owes, for what, and every part payment so far, in cash or by phone.'],
+      ['Real profit', 'Sales less what the goods cost and what was spent, for a day, a week, a month or any dates.'],
+      ['Nothing is erased', 'Changing or removing a record asks for a reason, and the reason stays visible in the notebook.'],
+      ['Backups she can hold', 'One button saves a dated folder to a flash drive: the report, the sales and a full copy of the data.']
     ],
-    screens: [{ phone: 'tafes/mobile.webp' }],
+    story: [
+      ['The counter comes first', 'The app opens ready for the next sale. Today\'s cash, phone money and total stay in view above it.', 'duka/mauzo.webp'],
+      ['Count the drawer', 'In the evening she types what is in the drawer, and Duka says how much is missing or extra.', 'duka/pesa.webp'],
+      ['Who still owes', 'Each debt shows what has been paid and what is left. Money received is recorded right there.', 'duka/madeni.webp'],
+      ['The week in one figure', 'Real profit first, then what it is made of, ready to print or send as PDF or Excel.', 'duka/ripoti.webp'],
+      ['How the shop is doing', 'This week against the last, the products that earn the most and how customers pay.', 'duka/takwimu.webp'],
+      ['Safe on a flash drive', 'Every backup goes in its own dated folder and is checked before the app says it worked.', 'duka/flash.webp']
+    ],
     hood: [
-      'Next.js App Router on Vercel, with migrations applied on every build.',
-      'Prisma with PostgreSQL on Neon. Numbers stored in the format Beem Africa SMS expects.',
-      'Admin sessions in an HMAC-signed cookie, with no third-party auth.',
-      'Zod validation shared by the form and the API.'
+      'Flutter desktop for Windows and Linux, with SQLite on the shop\'s own disk.',
+      'Money is stored as whole shillings. Each sale keeps its own cost, so later price changes never alter past profit.',
+      'Edits and removals are kept with their old values, new values and reason.',
+      'A copy of the data is made every day, as well as the ones saved to flash.',
+      'The .deb is built on Linux. The Windows installer is built by GitHub Actions.'
     ]
   },
 
@@ -201,6 +211,46 @@ export const projects = [
       '.kpd: an encrypted header plus one encrypted, compressed block per calendar month. Packs merge month by month.',
       'Electron serves the static export from a private app:// origin, so settings and data survive updates.',
       'The Windows installer is built on Linux through Wine, and every build is smoke-tested in a headless browser.'
+    ]
+  },
+
+  {
+    slug: 'tafes',
+    kinds: ['web'],
+    client: 'Client work for TAFES, a student fellowship',
+    wide: false,
+    name: 'TAFES Registration',
+    short: 'TAFES',
+    color: '#e11d48',
+    category: 'Web app',
+    platform: 'Web',
+    status: 'Live',
+    year: '2026',
+    tagline: 'Student sign-ups for a campus fellowship, with SMS-ready contacts and an admin dashboard.',
+    intro: 'TAFES needed to register new students at the start of the year and then actually reach them. The public form takes a minute on a phone. The admin dashboard filters people by level, course, hostel, talent and date, and exports the list for SMS campaigns.',
+    links: [{ label: 'Open the live form', href: 'https://tafes.vercel.app', live: true }],
+    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS 4', 'Prisma', 'PostgreSQL', 'Vercel'],
+    stats: [
+      { n: 1, label: 'minute to register on a phone' },
+      { n: 7, label: 'filters that combine' },
+      { n: 9, label: 'digits typed, saved as +255' },
+      { n: 10, label: 'talents per person' }
+    ],
+    hero: { img: 'tafes/desktop.webp', bar: 'tafes.vercel.app' },
+    features: [
+      ['A form that respects the phone', 'Only the nine digits after +255 are asked for. Numbers pasted with 0 or +255 are trimmed automatically.'],
+      ['Duplicate check that leaks nothing', 'Once the number is typed, the form checks whether it is already registered and answers only yes or no.'],
+      ['Talents and where people stay', 'Pick talents or type new ones, and give a hostel room or a place outside campus.'],
+      ['Filters that combine', 'Search, level, course, hostel, status, date range and talents, all at once.'],
+      ['CSV export for SMS', 'Export the list with status and how many messages each person has received.'],
+      ['Courses from the source', 'The course list comes from Arusha Technical College\'s own programmes API.']
+    ],
+    screens: [{ phone: 'tafes/mobile.webp' }],
+    hood: [
+      'Next.js App Router on Vercel, with migrations applied on every build.',
+      'Prisma with PostgreSQL on Neon. Numbers stored in the format Beem Africa SMS expects.',
+      'Admin sessions in an HMAC-signed cookie, with no third-party auth.',
+      'Zod validation shared by the form and the API.'
     ]
   },
 
@@ -255,11 +305,12 @@ export const projects = [
     color: '#2dd4bf',
     category: 'Networking software',
     platform: 'Windows, Linux, Android',
-    status: 'Version 0.4, in development',
+    status: 'Version 0.6 released',
     year: '2026',
     tagline: 'Send files and folders between your devices over the local network. Fast, verified and encrypted.',
     intro: 'Ferry moves files between laptops and phones on the same network, with no internet in between. Devices find each other by name, a phone can make its own hotspot for others to join from a QR code, and every chunk of every file is checked before it is saved. Between paired devices the connection is encrypted and cannot be impersonated.',
     links: [],
+    getFrom: 'https://ferry-site-zeta.vercel.app/#download',
     stack: ['Rust', 'Tauri', 'Flutter', 'TLS 1.3', 'BLAKE3'],
     stats: [
       { n: 16, suffix: ' MiB', label: 'chunks, each verified on its own' },
@@ -411,43 +462,6 @@ export const projects = [
   },
 
   {
-    slug: 'eleguard',
-    kinds: ['web', 'data'],
-    client: 'Final-year team project',
-    wide: false,
-    name: 'EleGuard',
-    color: '#84cc16',
-    category: 'IoT platform, team project',
-    platform: 'Web and sensor nodes',
-    status: 'Final-year project',
-    year: '2026',
-    tagline: 'Seismic sensors that hear elephants coming, warn the village and send a drone.',
-    intro: 'Elephants crossing into farmland cost lives, crops and homes. EleGuard places seismic sensor nodes along wildlife corridors. When the ground shakes the way a large animal makes it shake, the system alerts the villagers and rangers in that zone and plans a drone route to turn the animals back before they reach the houses. Built as a team final-year project.',
-    links: [],
-    stack: ['NestJS', 'PostgreSQL', 'MQTT', 'Socket.io', 'BullMQ', 'Redis', 'React 19', 'Vite'],
-    stats: [
-      { n: 4, label: 'steps: detect, alert, respond, track' },
-      { n: 3, label: 'kinds of node: seismic, village, drone' },
-      { n: 1, label: 'live map for every incident' }
-    ],
-    hero: { v: 'seis' },
-    features: [
-      ['Detect', 'Seismic nodes along the corridor pick up the vibration pattern of large animals moving.'],
-      ['Alert the right people', 'Only the villagers and rangers in that sensor\'s zone are notified, by SMS, email or push.'],
-      ['Plan the response', 'A drone flight plan is generated to reach the animals and turn them back.'],
-      ['Live incident map', 'Active alerts, sensor health and drone missions on one screen.'],
-      ['Sensor registry', 'Every node registered with its GPS position and linked to the villages it faces.'],
-      ['History and patterns', 'Every event, alert and mission logged, to map where conflict happens.']
-    ],
-    hood: [
-      'Nodes publish over MQTT 5 to a HiveMQ broker. The NestJS backend turns events into alerts.',
-      'Socket.io pushes detections to the dashboard the moment they arrive.',
-      'BullMQ and Redis queue notifications and drone missions.',
-      'React 19, Vite and Tailwind on the dashboard. Simulators stand in for real nodes during development.'
-    ]
-  },
-
-  {
     slug: 'light',
     kinds: ['desktop'],
     client: 'Own product, built for churches',
@@ -489,6 +503,43 @@ export const projects = [
       'fvp bundles libmdk and FFmpeg, so video needs no system libraries.',
       'PowerPoint XML parsed into a slide model with its images.',
       'The .deb is built on Linux. The Windows installer is built by GitHub Actions.'
+    ]
+  },
+
+  {
+    slug: 'eleguard',
+    kinds: ['web', 'data'],
+    client: 'Final-year team project',
+    wide: false,
+    name: 'EleGuard',
+    color: '#84cc16',
+    category: 'IoT platform, team project',
+    platform: 'Web and sensor nodes',
+    status: 'Final-year project',
+    year: '2026',
+    tagline: 'Seismic sensors that hear elephants coming, warn the village and send a drone.',
+    intro: 'Elephants crossing into farmland cost lives, crops and homes. EleGuard places seismic sensor nodes along wildlife corridors. When the ground shakes the way a large animal makes it shake, the system alerts the villagers and rangers in that zone and plans a drone route to turn the animals back before they reach the houses. Built as a team final-year project.',
+    links: [],
+    stack: ['NestJS', 'PostgreSQL', 'MQTT', 'Socket.io', 'BullMQ', 'Redis', 'React 19', 'Vite'],
+    stats: [
+      { n: 4, label: 'steps: detect, alert, respond, track' },
+      { n: 3, label: 'kinds of node: seismic, village, drone' },
+      { n: 1, label: 'live map for every incident' }
+    ],
+    hero: { v: 'seis' },
+    features: [
+      ['Detect', 'Seismic nodes along the corridor pick up the vibration pattern of large animals moving.'],
+      ['Alert the right people', 'Only the villagers and rangers in that sensor\'s zone are notified, by SMS, email or push.'],
+      ['Plan the response', 'A drone flight plan is generated to reach the animals and turn them back.'],
+      ['Live incident map', 'Active alerts, sensor health and drone missions on one screen.'],
+      ['Sensor registry', 'Every node registered with its GPS position and linked to the villages it faces.'],
+      ['History and patterns', 'Every event, alert and mission logged, to map where conflict happens.']
+    ],
+    hood: [
+      'Nodes publish over MQTT 5 to a HiveMQ broker. The NestJS backend turns events into alerts.',
+      'Socket.io pushes detections to the dashboard the moment they arrive.',
+      'BullMQ and Redis queue notifications and drone missions.',
+      'React 19, Vite and Tailwind on the dashboard. Simulators stand in for real nodes during development.'
     ]
   }
 ];
