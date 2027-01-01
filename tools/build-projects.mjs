@@ -11,10 +11,11 @@
 
    No dependencies. The output is plain HTML that is committed, so GitHub
    Pages serves it as is. Copy for the home page lives in this file; copy
-   for each project lives in projects.mjs.
+   for each project lives in projects.mjs. The installers each project offers
+   come from downloads.json, written by publish-downloads.mjs.
    ========================================================================== */
 
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projects } from './projects.mjs';
@@ -32,6 +33,11 @@ const pad = (n) => String(n).padStart(2, '0');
 const label = (p) => p.short || p.name;
 const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
 const live = (p) => p.links.find((l) => l.live);
+const DOWNLOADS = JSON.parse(readFileSync(join(ROOT, 'tools/downloads.json'), 'utf8'));
+const downloads = (p) => DOWNLOADS[p.slug] || [];
+// link attributes for "Download": the section on the project page, or the app's own site
+const getLink = (p, page = '') => p.getFrom ? `href="${p.getFrom}" target="_blank" rel="noopener"`
+  : downloads(p).length ? `href="${page}#download"` : '';
 
 const ICON = {
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -40,6 +46,10 @@ const ICON = {
   grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
   layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  get: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>',
+  windows: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.2l7-1v6.3H4zM14 4.8l6-.8v7.5h-6zM4 14.5h7v6.3l-7-1zM14 14.5h6V22l-6-.8z" transform="translate(0 -1)"/></svg>',
+  linux: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></svg>',
+  android: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17.5a8 8 0 0116 0zM7.2 11L5.4 8M16.8 11l1.8-3M9 14.3v.01M15 14.3v.01"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
   wa: '<svg class="wa-ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12.04 2C6.6 2 2.18 6.42 2.18 11.86c0 1.74.46 3.44 1.32 4.94L2 22l5.34-1.4a9.8 9.8 0 004.7 1.2h.01c5.44 0 9.86-4.42 9.86-9.86 0-2.63-1.03-5.11-2.89-6.97A9.8 9.8 0 0012.04 2zm5.43 12.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.86 1.21 3.06c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>'
 };
@@ -208,9 +218,9 @@ const dockHome = () => dock([
   `<a href="#about">${ICON.user}About</a>`,
   `<a class="dock__cta" data-whatsapp href="https://wa.me/${WA}">${ICON.wa}Hire me</a>`
 ]);
-const dockProject = (base, l, waText) => dock([
+const dockProject = (base, l, waText, get) => dock([
   `<a href="${base}#work">${ICON.grid}All work</a>`,
-  ...(l ? [`<a href="${l.href}" target="_blank" rel="noopener">${ICON.out}Live app</a>`] : []),
+  ...(l ? [`<a href="${l.href}" target="_blank" rel="noopener">${ICON.out}Live app</a>`] : get ? [`<a ${get}>${ICON.get}Download</a>`] : []),
   `<a class="dock__cta" data-whatsapp data-wa-text="${esc(waText)}" href="https://wa.me/${WA}">${ICON.wa}Build like this</a>`
 ]);
 
@@ -273,7 +283,8 @@ function card(p, i) {
         <div class="card__body">
           <div class="card__meta">
             <span class="card__client">${esc(p.client)}</span>
-            ${l ? `<a class="card__live" href="${l.href}" target="_blank" rel="noopener"><span class="dot"></span>Live${ICON.out}</a>` : ''}
+            ${l ? `<a class="card__live" href="${l.href}" target="_blank" rel="noopener"><span class="dot"></span>Live${ICON.out}</a>`
+              : getLink(p) ? `<a class="card__live" ${getLink(p, `projects/${p.slug}/`)} aria-label="Download ${esc(p.name)}">Download${ICON.get}</a>` : ''}
           </div>
           <h3><a href="projects/${p.slug}/">${esc(p.name)}</a></h3>
           <p>${esc(p.tagline)}</p>
@@ -308,7 +319,7 @@ const OFFERS = [
     t: 'Desktop software',
     d: 'Installable Windows and Linux apps for work that needs a real computer, a second screen or no internet.',
     get: ['Windows installer and Linux package', 'Fast with large data', 'Works fully offline'],
-    proof: ['light', 'kakapips', 'ferry']
+    proof: ['light', 'duka', 'kakapips', 'ferry']
   },
   {
     t: 'Data and analysis',
@@ -326,7 +337,7 @@ function home() {
 
   return `${head({
     title: 'Allord Archard, Full-Stack Developer | Web, Mobile & Desktop Apps',
-    description: 'Freelance full-stack developer in Tanzania. Business systems, registration sites, Android apps and desktop software, designed, built and shipped end to end. See 11 real projects.',
+    description: 'Freelance full-stack developer in Tanzania. Business systems, registration sites, Android apps and desktop software, designed, built and shipped end to end. See ' + projects.length + ' real projects.',
     url: SITE, image: `${SITE}assets/img/og.jpg`, base: '',
     extra: `<script type="application/ld+json">
 ${JSON.stringify({
@@ -415,7 +426,7 @@ ${nav('', true)}
       <div data-reveal>
         <span class="label label--accent">Selected work</span>
         <h2 class="h2" style="margin-top:0.8rem">Real projects, not mock-ups.</h2>
-        <p class="lede">Client systems and my own products. Every one has its own page; the ones marked Live you can open right now.</p>
+        <p class="lede">Client systems and my own products. Every one has its own page; the ones marked Live you can open right now, and the ones marked Download you can install.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter projects" data-reveal="100">
         ${kinds.map(([k, l], i) => `<button type="button" data-kind="${k}" aria-pressed="${i === 0}">${l}<sup>${count(k)}</sup></button>`).join('')}
@@ -515,6 +526,47 @@ ${contactBand({
 ${footer('', dockHome())}`;
 }
 
+/* ---------------------------------------------------------------- downloads */
+
+const OS = {
+  windows: { name: 'Windows', needs: 'Windows 10 or 11, 64-bit', how: 'Open the file to install. If Windows says it does not know the publisher, choose More info, then Run anyway.' },
+  linux: { name: 'Linux', needs: 'Debian, Ubuntu and similar, 64-bit', how: (f) => `In the folder you saved it to, run <code>sudo apt install ./${esc(f.name)}</code>` },
+  android: { name: 'Android', needs: 'Phones and tablets', how: 'Open the file on your phone, and allow installing from your browser when Android asks.' }
+};
+const mb = (n) => `${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)} MB`;
+const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+function downloadSection(p, files) {
+  if (!files.length) return '';
+  const names = files.map((f) => OS[f.os].name);
+  const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+  return `
+<section class="section dl-sec" id="download" aria-labelledby="dl-h">
+  <div class="wrap dl">
+    <div data-reveal>
+      <h2 class="h2" id="dl-h">Download ${esc(label(p))}</h2>
+      <p class="dl__note">The latest version for ${list}.</p>
+    </div>
+    <ul class="dl__list" data-reveal="100">
+      ${files.map((f) => {
+        const os = OS[f.os];
+        return `<li class="dl__row">
+        <span class="dl__os">${ICON[f.os]}</span>
+        <div class="dl__what">
+          <h3>${os.name}</h3>
+          <p>${os.needs}</p>
+          <p class="dl__meta">Version ${esc(f.version)} · ${mb(f.size)} · ${day(f.built)}</p>
+        </div>
+        <a class="btn btn--ink" href="${esc(f.href)}" download aria-label="Download ${esc(p.name)} for ${os.name}, ${mb(f.size)}">${ICON.get}Download</a>
+        <p class="dl__how">${typeof os.how === 'function' ? os.how(f) : os.how}</p>
+      </li>`;
+      }).join('\n      ')}
+    </ul>
+  </div>
+</section>
+`;
+}
+
 /* ---------------------------------------------------------------- project page */
 
 function page(p, i) {
@@ -525,6 +577,8 @@ function page(p, i) {
   const ogImg = p.hero.img ? `${SITE}assets/img/projects/${p.hero.img}` : `${SITE}assets/img/og.jpg`;
   const waText = `Hi Allord! I saw ${label(p)} on your portfolio and I'd like something similar built. Are you available?`;
   const l = live(p);
+  const files = downloads(p);
+  const get = getLink(p);
 
   const story = p.story ? `
 <section class="section story-sec" aria-labelledby="story-h">
@@ -588,7 +642,8 @@ ${nav(base, false)}
       <p class="ph__tag rise" style="--d:140ms">${esc(p.tagline)}</p>
       <div class="ph__actions rise" style="--d:200ms">
         ${l ? `<a class="btn btn--ink btn--lg" href="${l.href}" target="_blank" rel="noopener">${esc(l.label)}${ICON.out}</a>` : ''}
-        <a class="btn ${l ? 'btn--line' : 'btn--ink'} btn--lg btn--wa" data-whatsapp data-wa-text="${esc(waText)}" href="https://wa.me/${WA}">${ICON.wa}Build something like this</a>
+        ${get ? `<a class="btn ${l ? 'btn--line' : 'btn--ink'} btn--lg" ${get}>${ICON.get}Download</a>` : ''}
+        <a class="btn ${l || get ? 'btn--line' : 'btn--ink'} btn--lg btn--wa" data-whatsapp data-wa-text="${esc(waText)}" href="https://wa.me/${WA}">${ICON.wa}Build something like this</a>
       </div>
       <dl class="ph__meta rise" style="--d:260ms">
         <div><dt>Platform</dt><dd>${esc(p.platform)}</dd></div>
@@ -612,8 +667,8 @@ ${nav(base, false)}
     </ul>
   </div>
 </section>
-
-<section class="section" style="padding-top:0" aria-labelledby="feat-h">
+${downloadSection(p, files)}
+<section class="section"${files.length ? '' : ' style="padding-top:0"'} aria-labelledby="feat-h">
   <div class="wrap">
     <div class="sec-head" data-reveal><h2 class="h2" id="feat-h">What it does</h2></div>
     <div class="features">
@@ -647,7 +702,7 @@ ${contactBand({
 
 </main>
 
-${footer(base, dockProject(base, l, waText))}`;
+${footer(base, dockProject(base, l, waText, get))}`;
 }
 
 /* ---------------------------------------------------------------- go */
