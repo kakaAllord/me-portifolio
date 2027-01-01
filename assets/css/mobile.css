@@ -307,6 +307,13 @@ body { font-size: 16px; }
 .stats li { padding: 1.1rem 1rem; }
 .stats span { font-size: 0.8rem; }
 
+.dl { gap: 1.4rem; }
+.dl__note { margin-top: 0.6rem; }
+.dl__row { grid-template-columns: 44px minmax(0, 1fr); gap: 0.8rem 0.9rem; padding: 1.3rem 0; }
+.dl__os { width: 44px; height: 44px; align-self: start; }
+.dl__row .btn, .dl__how { grid-column: 1 / -1; }
+.dl__how { order: 1; }
+
 .sec-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; margin-bottom: 1.4rem; }
 .features { grid-template-columns: minmax(0, 1fr); }
 .feature { padding: 1.1rem 0 1.2rem; }

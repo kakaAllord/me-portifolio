@@ -523,6 +523,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pager a:first-child:hover b { transform: translateX(-6px); }
 .pager a + a:hover b { transform: translateX(6px); }
 
+/* installers: one row per system. downloads.json decides which ones exist */
+.dl-sec { background: var(--bg-2); scroll-margin-top: var(--nav-h); }
+.dl { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+.dl__note { margin: 1rem 0 0; color: var(--ink-2); max-width: 34ch; }
+.dl__list { border-top: 1px solid var(--line-2); }
+.dl__row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 0.9rem 1.2rem; align-items: center; padding: 1.6rem 0; border-bottom: 1px solid var(--line-2); }
+.dl__os { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--surface); color: color-mix(in srgb, var(--p) 55%, var(--ink)); }
+.dl__os svg { width: 24px; height: 24px; }
+.dl__what h3 { font-size: 1.3rem; letter-spacing: -0.03em; margin-bottom: 0.15rem; }
+.dl__what p { margin: 0; font-size: 0.95rem; color: var(--ink-2); }
+.dl__what .dl__meta { font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.dl__how { grid-column: 2 / -1; margin: 0; max-width: 62ch; font-size: 0.88rem; color: var(--ink-2); }
+.dl__how code { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); overflow-wrap: anywhere; }
+.dl__row .btn:hover svg { transform: translateY(2px); }
+
 /* ============================ 9. MOTION ============================ */
 /* entrance on load: the hero writes itself in, top to bottom */
 .rise { animation: rise 0.9s var(--ease) both; animation-delay: var(--d, 0ms); }
@@ -543,7 +558,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ============================ 10. SMALLER SCREENS ============================ */
 @media (max-width: 1080px) {
   .nav__status { display: none; }
-  .hero__grid, .ph__grid, .overview, .tech, .about__grid, .contact__grid, .services__head, .process__head { grid-template-columns: minmax(0, 1fr); }
+  .hero__grid, .ph__grid, .overview, .dl, .tech, .about__grid, .contact__grid, .services__head, .process__head { grid-template-columns: minmax(0, 1fr); }
   .collage { height: 520px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid .card--wide { grid-column: span 2; flex-direction: row; }
