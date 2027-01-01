@@ -28,6 +28,15 @@
       "sha256": "278047e89f61fa0d10508ea29f1fb90a4a803405773ec08ab26578784c8f6ba3",
       "built": "2026-12-08",
       "href": "https://github.com/kakaAllord/me-portifolio/releases/download/nyaraka-0.10.1/nyaraka_0.10.1_amd64.deb"
+    },
+    {
+      "os": "android",
+      "version": "0.10.1",
+      "name": "nyaraka-0.10.1.apk",
+      "size": 37817278,
+      "sha256": "78ff617ec62480982fbde3ce6e2ea65c54be61d0c9cd20519de55cfb89b0b89b",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/nyaraka-0.10.1/nyaraka-0.10.1.apk"
     }
   ],
   "laura": [
@@ -39,6 +48,15 @@
       "sha256": "646ff363361630ba9b6bc6be89d02d8cc6d2af7732aaad19d72a709e0d259ae6",
       "built": "2026-10-30",
       "href": "https://github.com/kakaAllord/me-portifolio/releases/download/laura-1.1.0/laura_1.1.0_amd64.deb"
+    },
+    {
+      "os": "android",
+      "version": "1.1.0",
+      "name": "laura-1.1.0.apk",
+      "size": 43133958,
+      "sha256": "c0d1f29b8956ec9eca60263307297ec3af6ccb0bf8eb9f23fa80eca2643b93c4",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/laura-1.1.0/laura-1.1.0.apk"
     }
   ],
   "light": [
@@ -59,6 +77,28 @@
       "sha256": "beceb31ab8435d1d22f5783e181f402f0b5f600b64f6012135807a28604e328a",
       "built": "2027-01-01",
       "href": "https://github.com/kakaAllord/me-portifolio/releases/download/light-0.3.5/light_0.3.5_amd64.deb"
+    }
+  ],
+  "lockin": [
+    {
+      "os": "android",
+      "version": "1.0.0",
+      "name": "lockin-1.0.0.apk",
+      "size": 17491462,
+      "sha256": "498fee506762b1fa0b3cbefa9eb62fb1a572bd637d6cf62f8f50fa9463da0f2c",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/lockin-1.0.0/lockin-1.0.0.apk"
+    }
+  ],
+  "shoprex": [
+    {
+      "os": "android",
+      "version": "1.8.1",
+      "name": "shoprex-1.8.1.apk",
+      "size": 27741400,
+      "sha256": "d562f83729f81c617680e52b34e080a57f9419df46a18f54230d60ebbb21c371",
+      "built": "2027-01-01",
+      "href": "https://github.com/kakaAllord/me-portifolio/releases/download/shoprex-1.8.1/shoprex-1.8.1.apk"
     }
   ]
 }
